@@ -1,0 +1,30 @@
+{
+  "name": "openraster-viewer",
+  "displayName": "OpenRaster Viewer",
+  "description": "VS Code içinde katmanlı OpenRaster (.ora) görüntülerini inceleyin.",
+  "version": "0.1.0",
+  "publisher": "code-ora",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization"],
+  "keywords": ["openraster", "ora", "krita", "gimp", "image", "layers"],
+  "main": "./src/extension.js",
+  "files": ["src", "media", "README.md", "LICENSE"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "code-ora.viewer",
+        "displayName": "OpenRaster Viewer",
+        "selector": [{ "filenamePattern": "*.ora" }],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/openraster.js && node --check media/composite.js && node --check media/viewer.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.8.13",
+    "yauzl": "2.10.0"
+  }
+}

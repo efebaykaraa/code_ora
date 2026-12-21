@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src {{csp}}; script-src {{csp}};">
+  <title>OpenRaster Viewer</title>
+  <link rel="stylesheet" href="{{styles}}">
+  <script defer src="{{composite}}"></script>
+  <script defer src="{{script}}"></script>
+</head>
+<body>
+  <header class="toolbar" hidden>
+    <div class="file">
+      <span class="file-mark" aria-hidden="true"></span>
+      <div class="file-info">
+        <h1 id="filename"></h1>
+        <p id="dimensions"></p>
+      </div>
+    </div>
+    <div class="tools" aria-label="Görüntüleme kontrolleri">
+      <div class="control-group" aria-label="Yakınlaştırma">
+        <button id="zoom-out" class="square" type="button" title="Uzaklaştır" aria-label="Uzaklaştır">−</button>
+        <button id="actual" class="percent" type="button" title="Gerçek boyut (%100)" aria-label="Gerçek boyut (%100)">100%</button>
+        <button id="zoom-in" class="square" type="button" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
+      </div>
+      <button id="fit" type="button" aria-pressed="true" title="Tuvali alana sığdır">Sığdır</button>
+      <button id="background" class="square" type="button" aria-label="Damalı saydamlık zemini" title="Damalı saydamlık zemini" aria-pressed="true"><span class="checker-icon" aria-hidden="true"></span></button>
+      <button id="panel-toggle" type="button" aria-controls="sidebar" aria-expanded="true">Katmanlar</button>
+    </div>
+  </header>
+  <main class="layout" hidden>
+    <section id="viewport" tabindex="0" aria-label="Görüntü alanı">
+      <div id="stage">
+        <div id="surface" class="checker">
+          <canvas id="image" aria-label="OpenRaster görüntüsü"></canvas>
+        </div>
+      </div>
+    </section>
+    <aside id="sidebar" aria-labelledby="layer-heading">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <h2 id="layer-heading">Katmanlar</h2>
+          <span id="layer-count" class="count"></span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="reset" type="button" title="Dosyadaki görünürlük ayarlarına dön" disabled>Sıfırla</button>
+          <button id="clear-solo" type="button" hidden>Tüm katmanlara dön</button>
+          <button id="merged" type="button" aria-pressed="false" title="Dosyaya gömülü birleşik PNG'yi göster" hidden>Birleşik</button>
+        </div>
+      </div>
+      <p id="warning" role="status" hidden></p>
+      <div id="layers" class="layers"></div>
+    </aside>
+  </main>
+  <div id="notice" class="notice" role="status">
+    <span class="file-mark" aria-hidden="true"></span>
+    <h1 id="notice-title">OpenRaster yükleniyor</h1>
+    <p id="notice-detail" hidden></p>
+  </div>
+</body>
+</html>

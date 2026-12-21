@@ -1,0 +1,295 @@
+:root {
+  color-scheme: dark;
+  --base: var(--vscode-editor-background, #1e1e1e);
+  --panel: var(--vscode-sideBar-background, #252526);
+  --foreground: var(--vscode-foreground, #ccc);
+  --secondary: var(--vscode-descriptionForeground, #aaa);
+  --line: var(--vscode-panel-border, #444);
+  --accent: var(--vscode-textLink-foreground, #62c7b7);
+  --hover: var(--vscode-list-hoverBackground, #333);
+  --active: var(--vscode-list-inactiveSelectionBackground, #353d45);
+  --check-light: #bfc3c6;
+  --check-dark: #92989c;
+  --stage: color-mix(in srgb, var(--base) 89%, black);
+}
+
+body.vscode-light, body.vscode-high-contrast-light { color-scheme: light; }
+body.vscode-high-contrast, body.vscode-high-contrast-light {
+  --line: var(--vscode-contrastBorder, currentColor);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--foreground);
+  font: var(--vscode-font-size, 13px)/1.4 var(--vscode-font-family, system-ui, sans-serif);
+}
+
+button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 29px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover:enabled { background: var(--hover); }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed="true"], #panel-toggle[aria-expanded="true"] {
+  color: var(--vscode-list-inactiveSelectionForeground, var(--foreground));
+  background: var(--active);
+}
+button:focus-visible, #viewport:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, var(--accent));
+  outline-offset: -1px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.file, .tools, .control-group, .sidebar-title, .sidebar-actions {
+  display: flex;
+  align-items: center;
+}
+.file { min-width: 0; flex: 1 1 190px; gap: 10px; }
+.file-mark {
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+}
+
+.file-mark::before, .file-mark::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 13px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  transform: skewY(-25deg) translateY(3px);
+}
+.file-mark::after { transform: skewY(-25deg) translateY(-3px); }
+
+.file-info { min-width: 0; }
+.file h1, .notice h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.file h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file p, .notice p { margin: 1px 0 0; color: var(--secondary); font-size: 12px; }
+.tools { flex-wrap: wrap; gap: 4px; }
+.control-group {
+  padding: 1px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.control-group button { min-height: 26px; }
+.square { width: 29px; padding: 0; font-size: 16px; }
+.percent { min-width: 54px; padding: 0 4px; font-variant-numeric: tabular-nums; }
+
+.checker-icon {
+  width: 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0);
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(194px, 29%, 280px);
+  min-height: 0;
+}
+.layout:has(#sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+#viewport {
+  min-width: 0;
+  overflow: auto;
+  background: var(--stage);
+  background-image: radial-gradient(color-mix(in srgb, var(--secondary) 20%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+#stage {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  height: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 24px;
+}
+#surface {
+  box-shadow: 0 0 0 1px var(--line), 0 10px 32px #0005;
+  background-color: var(--base);
+}
+.checker {
+  background-image: conic-gradient(var(--check-light) 25%, var(--check-dark) 0 50%, var(--check-light) 0 75%, var(--check-dark) 0);
+  background-size: 20px 20px;
+}
+#image { display: block; width: 100%; height: 100%; }
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+.sidebar-header { padding: 13px 12px 9px; border-bottom: 1px solid var(--line); }
+.sidebar-title { justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { margin: 0; font-size: 13px; }
+.count {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.sidebar-actions { flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.sidebar-actions button { min-height: 25px; font-size: 11px; border-color: var(--line); }
+
+#warning {
+  max-height: 30%;
+  overflow: auto;
+  margin: 8px 10px 0;
+  padding: 6px 8px;
+  border-left: 2px solid var(--vscode-editorWarning-foreground, #cca700);
+  color: var(--secondary);
+  font-size: 11px;
+}
+.layers { overflow: auto; padding: 6px; }
+.layer-list, .branch { list-style: none; padding: 0; margin: 0; }
+.branch {
+  margin-left: 6px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+}
+.layer {
+  display: grid;
+  grid-template-columns: 15px 29px minmax(0, 1fr) 24px 24px;
+  min-width: 116px;
+  align-items: center;
+  gap: 3px;
+  min-height: 40px;
+  padding: 3px 1px;
+  border-radius: 5px;
+}
+.layer:hover, .layer:focus-within { background: var(--hover); }
+.layer.solo { background: var(--active); box-shadow: inset 2px 0 var(--accent); }
+.layer.muted .thumb, .layer.muted .layer-label { opacity: .55; }
+.layer button { padding: 0; min-height: 24px; }
+.layer button[aria-pressed="true"] { background: transparent; }
+.layer button:hover:enabled { background: var(--hover); }
+.disclosure { font-size: 17px; line-height: 1; }
+.disclosure[aria-expanded="true"] { transform: rotate(90deg); }
+
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.thumb.checker { background-size: 10px 10px; }
+.thumb canvas { width: 100%; height: 100%; }
+.thumb.missing { background: var(--base); color: var(--secondary); }
+.group-thumb::before, .group-thumb::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  transform: translateY(-2px);
+}
+.group-thumb::after { transform: translateY(2px); background: var(--panel); }
+.layer-label { min-width: 0; }
+.layer-name, .layer-meta {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.layer-name { font-size: 12px; }
+.layer-meta { font-size: 10px; color: var(--secondary); }
+.eye { position: relative; }
+.eye::before {
+  content: "";
+  width: 12px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 65% 65%;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 2px);
+}
+.eye[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  border-top: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+.solo-button { color: var(--secondary); }
+.solo-button[aria-pressed="true"] { color: var(--accent); }
+
+.notice {
+  grid-row: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  max-width: 420px;
+  margin: 24px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .toolbar { padding: 8px; gap: 6px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  #sidebar {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(200px, 56%);
+    z-index: 1;
+  }
+  .layout:has(#sidebar:not([hidden])) #viewport { margin-right: min(200px, 56%); }
+}
